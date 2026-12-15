@@ -1,0 +1,88 @@
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
+
+from entities.users.validators import UserValidationMixin
+from utils.custom_validators.nanoid_string_validator import NanoIdString
+
+
+class UserBase(UserValidationMixin, BaseModel):
+    username: str = Field(min_length=3, max_length=255)
+    email: EmailStr
+    first_name: str | None = Field(default=None, max_length=255)
+    last_name: str | None = Field(default=None, max_length=255)
+    avatar: str | None = Field(default=None, max_length=255)
+
+    timezone: str = "Europe/Kyiv"
+    locale: str = "uk"
+
+
+class CreateUser(UserBase):
+    password_hash: str | None = None
+    is_active: bool = False
+    is_verified: bool = False
+
+
+class UpdateUser(UserValidationMixin, BaseModel):
+    username: str | None = Field(default=None, min_length=3, max_length=255)
+    email: EmailStr | None = None
+    first_name: str | None = Field(default=None, max_length=255)
+    last_name: str | None = Field(default=None, max_length=255)
+    avatar: str | None = Field(default=None, max_length=255)
+    timezone: str | None = None
+    locale: str | None = None
+
+
+class UpdateUserPartial(UpdateUser):
+    ...
+
+
+class UserSchema(UserBase):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: NanoIdString
+    is_active: bool
+    is_verified: bool
+
+    joined_at: datetime
+    updated_at: datetime
+    last_login_at: datetime | None = None
+
+    full_name: str
+
+
+class SignupRequest(BaseModel):
+    username: str = Field(min_length=3, max_length=255)
+    email: EmailStr
+    password: str
+    first_name: str | None = Field(default=None, max_length=255)
+    last_name: str | None = Field(default=None, max_length=255)
+
+
+class LoginSchema(BaseModel):
+    email: EmailStr
+    password: str
+
+
+class VerifyOTPRequest(BaseModel):
+    email: EmailStr
+    otp: str = Field(min_length=6, max_length=6)
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr
+    otp: str = Field(min_length=6, max_length=6)
+    new_password: str
+
+
+class ChangePasswordRequest(BaseModel):
+    current_password: str
+    new_password: str
+
+
+class DeleteAccountSchema(BaseModel):
+    password: str
