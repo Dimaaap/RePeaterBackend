@@ -2,9 +2,20 @@ from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
 from jose import jwt, JWTError
+from pwdlib import PasswordHash
 
 from core.config import settings
 from .constants import TokenType
+
+password_hash = PasswordHash.recommended()
+
+
+def hash_password(password: str) -> str:
+    return password_hash.hash(password)
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return password_hash.verify(plain_password, hashed_password)
 
 
 def create_token(user_id: str, token_type: TokenType, expires_delta: timedelta) -> tuple[str, str, datetime]:

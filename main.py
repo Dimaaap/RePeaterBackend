@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
 from core.models import Base, db_helper
+from core.config import settings
 
 
 @asynccontextmanager
@@ -20,7 +21,7 @@ app = FastAPI(lifespan=lifespan)
 
 @app.get("/")
 def hello_index():
-    return {"ok": True}
+    return {"ok": settings.smtp.SMTP_HOST}
 
 app.add_middleware(
     CORSMiddleware,

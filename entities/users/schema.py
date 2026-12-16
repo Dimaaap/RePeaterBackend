@@ -2,7 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
-from entities.users.validators import UserValidationMixin
+from entities.users.validators import UserValidationMixin, UserNameValidationMixin, EmailValidationMixin, \
+    OtpValidationMixin
 from utils.custom_validators.nanoid_string_validator import NanoIdString
 
 
@@ -19,6 +20,7 @@ class UserBase(UserValidationMixin, BaseModel):
 
 class CreateUser(UserBase):
     password_hash: str | None = None
+
     is_active: bool = False
     is_verified: bool = False
 
@@ -26,9 +28,12 @@ class CreateUser(UserBase):
 class UpdateUser(UserValidationMixin, BaseModel):
     username: str | None = Field(default=None, min_length=3, max_length=255)
     email: EmailStr | None = None
+
     first_name: str | None = Field(default=None, max_length=255)
     last_name: str | None = Field(default=None, max_length=255)
+
     avatar: str | None = Field(default=None, max_length=255)
+
     timezone: str | None = None
     locale: str | None = None
 
@@ -51,7 +56,7 @@ class UserSchema(UserBase):
     full_name: str
 
 
-class SignupRequest(BaseModel):
+class SignupRequest(BaseModel, UserNameValidationMixin, EmailValidationMixin):
     username: str = Field(min_length=3, max_length=255)
     email: EmailStr
     password: str
@@ -59,21 +64,21 @@ class SignupRequest(BaseModel):
     last_name: str | None = Field(default=None, max_length=255)
 
 
-class LoginSchema(BaseModel):
+class LoginSchema(BaseModel, EmailValidationMixin):
     email: EmailStr
     password: str
 
 
-class VerifyOTPRequest(BaseModel):
+class VerifyOTPRequest(BaseModel, EmailValidationMixin, OtpValidationMixin):
     email: EmailStr
     otp: str = Field(min_length=6, max_length=6)
 
 
-class ForgotPasswordRequest(BaseModel):
+class ForgotPasswordRequest(BaseModel, EmailValidationMixin):
     email: EmailStr
 
 
-class ResetPasswordRequest(BaseModel):
+class ResetPasswordRequest(BaseModel, EmailValidationMixin, OtpValidationMixin):
     email: EmailStr
     otp: str = Field(min_length=6, max_length=6)
     new_password: str

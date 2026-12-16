@@ -1,11 +1,14 @@
 import os
 from datetime import datetime
 
+from dotenv import load_dotenv
 from sqlalchemy import String, Boolean, DateTime, func, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from utils.generate_nanoid import generate_nanoid
 from .base import BaseWithoutId
+
+load_dotenv()
 
 
 class User(BaseWithoutId):

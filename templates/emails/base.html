@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}RePeater{% endblock %}</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 0;
+    background-color: #0D0B0C;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #F5F0ED;
+">
+
+<table width="100%" cellpadding="0" cellspacing="0"
+       role="presentation"
+       style="background-color: #0D0B0C; padding: 40px 15px;">
+
+    <tr>
+        <td align="center">
+
+            <table width="100%" cellpadding="0" cellspacing="0"
+                   role="presentation"
+                   style="
+                       max-width: 560px;
+                       background-color: #141113;
+                       border: 1px solid #292326;
+                       border-radius: 16px;
+                       overflow: hidden;
+                   ">
+
+                <tr>
+                    <td style="padding: 32px 36px 20px;">
+                        <span style="
+                            font-size: 25px;
+                            font-weight: 700;
+                            color: #F5F0ED;
+                            letter-spacing: -1px;
+                        ">
+                            Re<span style="color: #E9A17D;">Peater</span>
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 20px 36px 36px;">
+
+                        {% block content %}{% endblock %}
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="
+                        padding: 22px 36px;
+                        border-top: 1px solid #292326;
+                    ">
+                        <p style="
+                            margin: 0 0 8px;
+                            color: #E9A17D;
+                            font-size: 13px;
+                            font-weight: 600;
+                        ">
+                            Зберігай слова. Відкривай більше.
+                        </p>
+
+                        <p style="
+                            margin: 0;
+                            color: #82797D;
+                            font-size: 12px;
+                            line-height: 1.6;
+                        ">
+                            © {{ current_year }} RePeater.
+                            Усі права захищені.
+                        </p>
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
