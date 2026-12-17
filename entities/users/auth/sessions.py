@@ -26,7 +26,7 @@ async def create_refresh_session(user_id: str, jti: str, expires_at: datetime) -
         pipe.sadd(user_sessions_key, jti)
         pipe.expire(
             user_sessions_key,
-            settings.refresh_token_expire_days * 24 * 60 * 60,
+            settings.jwt.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 60 * 60,
         )
         await pipe.execute()
 

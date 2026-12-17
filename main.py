@@ -5,23 +5,26 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
-from core.models import Base, db_helper
+from core.models import db_helper
+from core.redis_config import close_redis
 from core.config import settings
+from entities import router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with db_helper.engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-
     yield
 
+    await db_helper.engine.dispose()
+    await close_redis()
+
 app = FastAPI(lifespan=lifespan)
+app.include_router(router)
 
 
 @app.get("/")
 def hello_index():
-    return {"ok": settings.smtp.SMTP_HOST}
+    return {"ok": True}
 
 app.add_middleware(
     CORSMiddleware,

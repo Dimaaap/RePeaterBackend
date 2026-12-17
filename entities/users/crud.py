@@ -29,6 +29,19 @@ async def get_user_by_id(session: AsyncSession, user_id: str) -> User | None:
     return result.scalar_one_or_none()
 
 
+async def verify_and_activate_user(
+    session: AsyncSession,
+    user: User,
+) -> User:
+    user.is_verified = True
+    user.is_active = True
+
+    await session.commit()
+    await session.refresh(user)
+
+    return user
+
+
 async def create_user(session: AsyncSession, user_data: CreateUser) -> User:
     user = User(**user_data.model_dump())
 
@@ -46,13 +59,19 @@ async def create_user(session: AsyncSession, user_data: CreateUser) -> User:
 async def update_user(
         session: AsyncSession,
         user: User,
-        user_update: UpdateUser | UpdateUserPartial,
-        partial: bool = False) -> User:
-    update_data = user_update.model_dump(exclude_unset=partial)
-    protected_fields = {"id", "email", "password_hash", "is_active", "is_verified", "joined_at", "last_login_at"}
+        user_update: UpdateUser | UpdateUserPartial) -> User:
+    update_data = user_update.model_dump(exclude_unset=True)
+    allowed_fields = {
+        "username",
+        "first_name",
+        "last_name",
+        "avatar",
+        "timezone",
+        "locale",
+    }
 
     for key, value in update_data.items():
-        if key not in protected_fields:
+        if key in allowed_fields:
             setattr(user, key, value)
 
     try:

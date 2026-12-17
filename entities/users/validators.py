@@ -9,11 +9,13 @@ class UserValidationMixin:
     @field_validator("timezone")
     @classmethod
     def validate_timezone(cls, value: str | None) -> str | None:
-        if value is not None:
-            try:
-                ZoneInfo(value)
-            except (ZoneInfoNotFoundError, ValueError):
-                raise ValueError("Invalid timezone")
+        if value is None:
+            return value
+
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError("Invalid timezone")
 
         return value
 
@@ -24,16 +26,6 @@ class UserValidationMixin:
             raise ValueError("Unsupported locale")
 
         return value
-
-    @field_validator("username")
-    @classmethod
-    def normalize_username(cls, value: str | None) -> str | None:
-        return value.strip() if value is not None else None
-
-    @field_validator("email")
-    @classmethod
-    def normalize_email(cls, value: EmailStr | None) -> str | None:
-        return str(value).strip().lower() if value is not None else None
 
 
 class UserNameValidationMixin:
@@ -48,8 +40,11 @@ class EmailValidationMixin:
 
     @field_validator("email")
     @classmethod
-    def normalize_email(cls, value: EmailStr | None) -> str | None:
-        return str(value).strip().lower() if value is not None else None
+    def normalize_email(cls, value: EmailStr | None) -> EmailStr | None:
+        if value is None:
+            return None
+
+        return str(value).strip().lower()
 
 
 class OtpValidationMixin:

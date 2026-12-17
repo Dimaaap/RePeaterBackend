@@ -7,7 +7,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from core.config import settings
 
-BASE_DIR = Path(__file__).resolve().parents[2]
+BASE_DIR = Path(__file__).resolve().parents[3]
 
 TEMPLATES_DIR = BASE_DIR / "templates" / "emails"
 
@@ -30,7 +30,7 @@ class EmailService:
     async def send_email(recipient: str, subject: str, body: str, html_body: str | None = None) -> None:
         message = EmailMessage()
 
-        message["From"] = settings.smtp.SMTP_FROM_ADDRESS
+        message["From"] = settings.smtp.SMTP_MAIL_FROM
         message["To"] = recipient
         message["Subject"] = subject
 

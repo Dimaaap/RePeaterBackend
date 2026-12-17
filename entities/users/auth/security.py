@@ -31,7 +31,7 @@ def create_token(user_id: str, token_type: TokenType, expires_delta: timedelta) 
         "exp": expires_at
     }
 
-    token = jwt.encode(payload, settings.jwt.JWT_SECRET, algorithm=settings.jwt.JWT_ALGORITHM)
+    token = jwt.encode(payload, settings.jwt.JWT_SECRET_KEY, algorithm=settings.jwt.JWT_ALGORITHMS)
 
     return token, jti, expires_at
 
@@ -50,7 +50,7 @@ def create_refresh_token(user_id: str):
 
 def decode_token(token: str, expected_type: TokenType) -> dict:
     try:
-        payload = jwt.decode(token, settings.jwt.JWT_SECRET, algorithms=[settings.jwt.JWT_ALGORITHM])
+        payload = jwt.decode(token, settings.jwt.JWT_SECRET_KEY, algorithms=[settings.jwt.JWT_ALGORITHMS])
 
         if payload.get("type") != expected_type.value:
             raise ValueError("Invalid token type")

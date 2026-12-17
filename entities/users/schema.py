@@ -7,7 +7,7 @@ from entities.users.validators import UserValidationMixin, UserNameValidationMix
 from utils.custom_validators.nanoid_string_validator import NanoIdString
 
 
-class UserBase(UserValidationMixin, BaseModel):
+class UserBase(UserValidationMixin, UserNameValidationMixin, EmailValidationMixin, BaseModel):
     username: str = Field(min_length=3, max_length=255)
     email: EmailStr
     first_name: str | None = Field(default=None, max_length=255)
@@ -56,7 +56,7 @@ class UserSchema(UserBase):
     full_name: str
 
 
-class SignupRequest(BaseModel, UserNameValidationMixin, EmailValidationMixin):
+class SignupRequest(UserNameValidationMixin, EmailValidationMixin, BaseModel):
     username: str = Field(min_length=3, max_length=255)
     email: EmailStr
     password: str
@@ -69,16 +69,16 @@ class LoginSchema(BaseModel, EmailValidationMixin):
     password: str
 
 
-class VerifyOTPRequest(BaseModel, EmailValidationMixin, OtpValidationMixin):
+class VerifyOTPRequest(EmailValidationMixin, OtpValidationMixin, BaseModel):
     email: EmailStr
     otp: str = Field(min_length=6, max_length=6)
 
 
-class ForgotPasswordRequest(BaseModel, EmailValidationMixin):
+class ForgotPasswordRequest(EmailValidationMixin, BaseModel):
     email: EmailStr
 
 
-class ResetPasswordRequest(BaseModel, EmailValidationMixin, OtpValidationMixin):
+class ResetPasswordRequest(EmailValidationMixin, OtpValidationMixin, BaseModel):
     email: EmailStr
     otp: str = Field(min_length=6, max_length=6)
     new_password: str
@@ -91,3 +91,7 @@ class ChangePasswordRequest(BaseModel):
 
 class DeleteAccountSchema(BaseModel):
     password: str
+
+
+class ResendOTPRequest(BaseModel, EmailValidationMixin):
+    email: EmailStr
