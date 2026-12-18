@@ -1,12 +1,17 @@
 import os
+from typing import TYPE_CHECKING
 from datetime import datetime
 
 from dotenv import load_dotenv
 from sqlalchemy import String, Boolean, DateTime, func, false
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from utils.generate_nanoid import generate_nanoid
 from .base import BaseWithoutId
+
+if TYPE_CHECKING:
+    from .user_settings import UserSettings
+    from .user_notification_settings import UserNotificationSettings
 
 load_dotenv()
 
@@ -39,6 +44,12 @@ class User(BaseWithoutId):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(),
                                                  onupdate=func.now(), nullable=False)
     last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True, default=None)
+
+    settings: Mapped["UserSettings"] = relationship(back_populates="user", uselist=False, cascade="all, delete-orphan",
+                                                    passive_deletes=True)
+    notification_settings: Mapped[list["UserNotificationSettings"]] = relationship(back_populates="user",
+                                                                                   cascade="all, delete-orphan",
+                                                                                   passive_deletes=True)
 
     @property
     def full_name(self) -> str:
