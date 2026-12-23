@@ -5,11 +5,14 @@ from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from entities.users.validators import UserValidationMixin, UserNameValidationMixin, EmailValidationMixin, \
     OtpValidationMixin
 from utils.custom_validators.nanoid_string_validator import NanoIdString
+from entities.user_settings.schema import UserSettingsSchema
+from entities.user_notifications.schema import UserNotificationSettingsSchema
 
 
 class UserBase(UserValidationMixin, UserNameValidationMixin, EmailValidationMixin, BaseModel):
     username: str = Field(min_length=3, max_length=255)
     email: EmailStr
+
     first_name: str | None = Field(default=None, max_length=255)
     last_name: str | None = Field(default=None, max_length=255)
     avatar: str | None = Field(default=None, max_length=255)
@@ -54,6 +57,9 @@ class UserSchema(UserBase):
     last_login_at: datetime | None = None
 
     full_name: str
+
+    settings: UserSettingsSchema | None = None
+    notification_settings: list[UserNotificationSettingsSchema] = Field(default_factory=list)
 
 
 class SignupRequest(UserNameValidationMixin, EmailValidationMixin, BaseModel):

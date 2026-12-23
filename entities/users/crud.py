@@ -1,15 +1,25 @@
 from datetime import datetime, timezone
 
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
 
-from core.models import User
+from core.models import User, UserSettings, UserNotificationSettings
+from core.models.user_notification_settings import NotificationType, NotificationChannel
 from entities.users.schema import CreateUser, UpdateUser, UpdateUserPartial
 
 
 async def get_user_by_email(session: AsyncSession, email: str) -> User | None:
-    statement = select(User).where(User.email == email.lower().strip())
+    statement = (
+        select(User)
+        .options(
+            selectinload(User.settings),
+            selectinload(User.notification_settings),
+        )
+        .where(User.email == email.lower().strip())
+    )
+
     result = await session.execute(statement)
 
     return result.scalar_one_or_none()
@@ -23,7 +33,13 @@ async def get_user_by_username(session: AsyncSession, username: str) -> User | N
 
 
 async def get_user_by_id(session: AsyncSession, user_id: str) -> User | None:
-    statement = select(User).where(User.id == user_id)
+    statement = (select(User)
+                 .options(
+                    selectinload(User.settings),
+                    selectinload(User.notification_settings)
+                 )
+                 .where(User.id == user_id)
+                 )
     result = await session.execute(statement)
 
     return result.scalar_one_or_none()
@@ -44,6 +60,17 @@ async def verify_and_activate_user(
 
 async def create_user(session: AsyncSession, user_data: CreateUser) -> User:
     user = User(**user_data.model_dump())
+
+    user.settings = UserSettings(daily_words_count=20, reminder_time=None)
+    user.notification_settings = [
+        UserNotificationSettings(
+            notification_type=notification_type,
+            channel=channel,
+            is_enabled=(channel == NotificationChannel.EMAIL)
+        )
+        for notification_type in NotificationType
+        for channel in NotificationChannel
+    ]
 
     try:
         session.add(user)

@@ -62,7 +62,7 @@ def set_auth_cookies(
         secure=settings.jwt.COOKIE_SECURE,
         samesite=settings.jwt.COOKIE_SAMESITE,
         max_age=settings.jwt.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
-        path="/auth",
+        path="/api/v1/auth",
     )
 
 
@@ -77,7 +77,7 @@ def clear_auth_cookies(response: Response) -> None:
 
     response.delete_cookie(
         key=REFRESH_COOKIE_NAME,
-        path="/auth",
+        path="/api/v1/auth",
         httponly=True,
         secure=settings.jwt.COOKIE_SECURE,
         samesite=settings.jwt.COOKIE_SAMESITE,
