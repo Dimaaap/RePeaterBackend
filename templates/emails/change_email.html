@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Зміна email — RePeater{% endblock %}
+
+{% block content %}
+  <p style="
+    margin: 0 0 12px;
+    color: #E9A17D;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  ">
+    ЗМІНА EMAIL
+  </p>
+
+  <h1 style="
+      margin: 0 0 16px;
+      color: #F5F0ED;
+      font-size: 28px;
+      line-height: 1.3;
+      font-weight: 700;
+  ">
+      Привіт, {{ first_name or username }}!
+  </h1>
+
+  <p style="
+      margin: 0 0 28px;
+      color: #B8ADB2;
+      font-size: 15px;
+      line-height: 1.7;
+  ">
+      Ти вказав цю адресу як новий email свого акаунта RePeater. Введи код, щоб підтвердити зміну
+  </p>
+
+  <p style="
+      margin: 0 0 12px;
+      color: #B8ADB2;
+      font-size: 13px;
+  ">
+      Твій код підтвердження:
+  </p>
+
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation"
+  style="margin-bottom: 28px;">
+    <tr>
+      <td align="center" style="
+        padding: 22px;
+        background-color: #211B1E;
+        border: 1px solid #3A2D31;
+        border-radius: 12px;
+      ">
+        <span
+          style="
+            color: #E9A17D;
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 10px;
+          "
+        >
+          {{ otp }}
+        </span>
+      </td>
+    </tr>
+  </table>
+
+<p style="
+    margin: 0 0 12px;
+    color: #B8ADB2;
+    font-size: 13px;
+    line-height: 1.6;
+">
+    Код дійсний протягом
+    <strong style="color: #F5F0ED;">{{ expires_minutes }} хвилин</strong>.
+</p>
+
+<p style="
+    margin: 0;
+    color: #82797D;
+    font-size: 12px;
+    line-height: 1.6;
+">
+    Якщо ти не змінював email у RePeater, просто проігноруй цей лист
+</p>
+
+{% endblock %}

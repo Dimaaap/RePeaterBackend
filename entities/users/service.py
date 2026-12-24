@@ -1,5 +1,4 @@
-from time import perf_counter
-
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import settings
@@ -181,7 +180,10 @@ class AuthService:
         if not user or user.is_verified:
             return
 
-        await AuthService.send_verification_email(user)
+        try:
+            await AuthService.send_verification_email(user)
+        except ValueError:
+            return
 
     @staticmethod
     async def forgot_password(
@@ -193,10 +195,10 @@ class AuthService:
         if not user or not user.is_active or not user.is_verified:
             return
 
-        otp = await otp_service.generate_otp(
-            email=str(user.email),
-            purpose="password_reset",
-        )
+        try:
+            otp = await otp_service.generate_otp(email=str(user.email), purpose="password_reset")
+        except ValueError:
+            return
 
         await EmailService.send_template(
             recipient=str(user.email),
@@ -220,6 +222,52 @@ class AuthService:
                 "проігноруй цей лист."
             ),
         )
+
+    @staticmethod
+    async def request_email_change(session: AsyncSession, user: User,
+                                   new_email: str, current_password: str) -> None:
+        if not user.password_hash or not verify_password(current_password, str(user.password_hash)):
+            raise ValueError("Current password is incorrect")
+
+        if new_email == user.email:
+            raise ValueError("New email must be different")
+
+        if await crud.get_user_by_email(session, new_email):
+            raise ValueError("User with this email already exists")
+
+        otp = await otp_service.generate_otp(email=new_email, purpose=f"email_change:{user.id}")
+        expires_minutes = max(1, settings.otp.OTP_EXPIRE_SECONDS // 60)
+
+        await EmailService.send_template(
+            recipient=new_email,
+            subject="Зміна email — RePeater",
+            template_name="change_email.html",
+            context={
+                "first_name": user.first_name,
+                "username": user.username,
+                "otp": otp,
+                "expires_minutes": expires_minutes,
+            },
+            text_body=(
+                f"Привіт, {user.first_name or user.username}!\n\n"
+                f"Код для зміни email у RePeater: {otp}\n"
+                f"Код дійсний протягом {expires_minutes} хвилин."
+            ),
+        )
+
+    @staticmethod
+    async def confirm_email_change(session: AsyncSession, user: User,
+                                   new_email: str, otp: str) -> User:
+        is_valid = await otp_service.verify_otp(email=new_email, otp=otp,
+                                                purpose=f"email_change:{user.id}")
+
+        if not is_valid:
+            raise ValueError("Invalid or expired OTP")
+
+        try:
+            return await crud.update_email(session, user, new_email)
+        except IntegrityError as error:
+            raise ValueError("User with this email already exists") from error
 
     @staticmethod
     async def reset_password(

@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from datetime import datetime
 
 from dotenv import load_dotenv
-from sqlalchemy import String, Boolean, DateTime, func, false
+from sqlalchemy import String, Boolean, BigInteger, DateTime, func, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from utils.generate_nanoid import generate_nanoid
@@ -38,6 +38,8 @@ class User(BaseWithoutId):
                                           default="Europe/Kyiv", server_default="Europe/Kyiv")
     locale: Mapped[str] = mapped_column(String(10), nullable=False, default="uk", server_default="uk")
 
+    telegram_chat_id: Mapped[int | None] = mapped_column(BigInteger, unique=True, nullable=True)
+
     joined_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),
                                                 server_default=func.now(),
                                                 nullable=False)
@@ -54,6 +56,11 @@ class User(BaseWithoutId):
     @property
     def full_name(self) -> str:
         return f"{self.first_name or ''} {self.last_name or ''}".strip()
+
+    @property
+    def telegram_connected(self) -> bool:
+        return self.telegram_chat_id is not None
+
 
     def __str__(self) -> str:
         return f"{self.__class__.__name__}(username={self.username}, full_name={self.full_name})"

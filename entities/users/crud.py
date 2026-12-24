@@ -66,7 +66,7 @@ async def create_user(session: AsyncSession, user_data: CreateUser) -> User:
         UserNotificationSettings(
             notification_type=notification_type,
             channel=channel,
-            is_enabled=(channel == NotificationChannel.EMAIL)
+            is_enabled=True
         )
         for notification_type in NotificationType
         for channel in NotificationChannel
@@ -97,19 +97,23 @@ async def update_user(
         "locale",
     }
 
+    nullable_fields = {"first_name", "last_name", "avatar"}
+    user_id = user.id
+
     for key, value in update_data.items():
-        if key in allowed_fields:
+        if key in allowed_fields and (value is not None or key in nullable_fields):
             setattr(user, key, value)
+
+            if key == "timezone" and user.settings is not None:
+                user.settings.timezone = value
 
     try:
         await session.commit()
-        await session.refresh(user)
-
     except IntegrityError:
         await session.rollback()
         raise
 
-    return user
+    return await reload_user(session, user_id)
 
 
 async def verify_user(session: AsyncSession, user: User) -> User:
@@ -134,9 +138,8 @@ async def update_last_login(session: AsyncSession, user: User) -> User:
     user.last_login_at = datetime.now(timezone.utc)
 
     await session.commit()
-    await session.refresh(user)
 
-    return user
+    return await reload_user(session, user.id)
 
 
 async def activate_user(session: AsyncSession, user: User) -> User:
@@ -146,3 +149,30 @@ async def activate_user(session: AsyncSession, user: User) -> User:
     await session.refresh(user)
 
     return user
+
+
+async def reload_user(session: AsyncSession, user_id: str) -> User:
+    statement = (select(User)
+                 .options(
+                    selectinload(User.settings),
+                    selectinload(User.notification_settings)
+                 )
+                 .where(User.id == user_id)
+                 .execution_options(populate_existing=True)
+                 )
+    result = await session.execute(statement)
+
+    return result.scalar_one()
+
+
+async def update_email(session: AsyncSession, user: User, email: str) -> User:
+    user_id = user.id
+    user.email = email
+
+    try:
+        await session.commit()
+    except IntegrityError:
+        await session.rollback()
+        raise
+
+    return await reload_user(session, user_id)

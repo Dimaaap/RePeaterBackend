@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from core.models.user_notification_settings import NotificationType, NotificationChannel
 
@@ -24,3 +24,16 @@ class UserNotificationSettingsSchema(UserNotificationSettingsBase):
 
     id: int
     user_id: str
+
+
+class UpdateNotificationSettings(BaseModel):
+    email_enabled: bool
+    telegram_enabled: bool
+
+    notifications: dict[NotificationType, bool]
+
+
+class UpdateNotificationPreferences(BaseModel):
+    email_enabled: bool | None = None
+    telegram_enabled: bool | None = None
+    notifications: dict[NotificationType, bool] = Field(default_factory=dict)

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from entities.users.validators import UserValidationMixin, UserNameValidationMixin, EmailValidationMixin, \
     OtpValidationMixin
@@ -58,6 +58,7 @@ class UserSchema(UserBase):
 
     full_name: str
 
+    telegram_connected: bool = False
     settings: UserSettingsSchema | None = None
     notification_settings: list[UserNotificationSettingsSchema] = Field(default_factory=list)
 
@@ -92,7 +93,27 @@ class ResetPasswordRequest(EmailValidationMixin, OtpValidationMixin, BaseModel):
 
 class ChangePasswordRequest(BaseModel):
     current_password: str
-    new_password: str
+    new_password: str = Field(min_length=8)
+
+
+class EmailChangeRequest(BaseModel):
+    new_email: EmailStr
+    current_password: str
+
+    @field_validator("new_email")
+    @classmethod
+    def normalize_new_email(cls, value: str) -> str:
+        return value.strip().lower()
+
+
+class EmailChangeConfirm(OtpValidationMixin, BaseModel):
+    new_email: EmailStr
+    otp: str = Field(min_length=6, max_length=6)
+
+    @field_validator("new_email")
+    @classmethod
+    def normalize_new_email(cls, value: str) -> str:
+        return value.strip().lower()
 
 
 class DeleteAccountSchema(BaseModel):

@@ -6,7 +6,7 @@ from pydantic import field_validator, EmailStr
 
 class UserValidationMixin:
 
-    @field_validator("timezone")
+    @field_validator("timezone", check_fields=False)
     @classmethod
     def validate_timezone(cls, value: str | None) -> str | None:
         if value is None:
@@ -19,7 +19,7 @@ class UserValidationMixin:
 
         return value
 
-    @field_validator("locale")
+    @field_validator("locale", check_fields=False)
     @classmethod
     def validate_locale(cls, value: str | None) -> str | None:
         if value is not None and value not in {"uk", "en"}:

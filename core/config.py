@@ -108,6 +108,10 @@ class Settings(BaseSettings):
     OTP_RESEND_COOLDOWN: int = 60
     OTP_MAX_ATTEMPTS: int = 5
 
+    # TELEGRAM
+    TELEGRAM_BOT_TOKEN: str = ""
+    TELEGRAM_BOT_USERNAME: str = ""
+
     @property
     def db_url(self) -> str:
         user = quote_plus(self.DB_USER)
