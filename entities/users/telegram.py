@@ -1,6 +1,7 @@
 import secrets
 
-from sqlalchemy import update
+from sqlalchemy import select, update
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.config import settings
@@ -47,3 +48,10 @@ async def disconnect(session: AsyncSession, user: User) -> None:
     ensure_user_settings(user).telegram_enabled = False
 
     await session.commit()
+
+
+async def get_user_by_chat_id(session: AsyncSession, chat_id: int) -> User | None:
+    return await session.scalar(
+        select(User).options(selectinload(User.settings), selectinload(User.notification_settings))
+        .where(User.telegram_chat_id == chat_id, User.is_active.is_(True))
+    )
