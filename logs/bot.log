@@ -19,3 +19,108 @@
 {"timestamp": "2026-12-25T21:31:57.497892+00:00", "level": "INFO", "logger": "__main__", "message": "Bot started"}
 {"timestamp": "2026-12-25T21:32:07.579906+00:00", "level": "INFO", "logger": "bot.handlers.commands", "message": "Command received", "user_id": "hzJpWwOY1oEnFgPrlFYgL", "command": "/help"}
 {"timestamp": "2026-12-25T21:32:31.386463+00:00", "level": "INFO", "logger": "__main__", "message": "Bot stopped"}
+{"timestamp": "2026-12-26T13:51:47.555077+00:00", "level": "INFO", "logger": "__main__", "message": "Bot started"}
+{"timestamp": "2026-12-26T13:52:33.412865+00:00", "level": "INFO", "logger": "bot.handlers.commands", "message": "Command received", "user_id": "hzJpWwOY1oEnFgPrlFYgL", "command": "/time"}
+{"timestamp": "2026-12-26T13:52:42.219650+00:00", "level": "INFO", "logger": "bot.handlers.callbacks", "message": "Settings changed", "user_id": "hzJpWwOY1oEnFgPrlFYgL", "setting": "freq"}
+{"timestamp": "2026-12-26T13:54:50.357547+00:00", "level": "INFO", "logger": "entities.reminders.sender", "message": "Reminder sent", "user_id": "hzJpWwOY1oEnFgPrlFYgL"}
+{"timestamp": "2026-12-26T15:13:45.144390+00:00", "level": "INFO", "logger": "__main__", "message": "Bot stopped"}
+{"timestamp": "2026-12-28T18:14:23.426644+00:00", "level": "INFO", "logger": "__main__", "message": "Bot started"}
+{"timestamp": "2026-12-28T18:35:10.965749+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T18:35:16.001631+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:21.025257+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:26.035066+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:31.054140+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:36.063970+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:41.069186+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:46.087826+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:35:51.101998+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:24.316340+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T18:55:29.328085+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:34.334072+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:39.349948+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:44.357752+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:49.375033+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:54.386405+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:55:59.400823+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T18:56:45.070587+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:31:13.298329+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:33:49.859334+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T19:34:38.106646+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:34:43.116510+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T19:37:55.533003+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:38:21.585302+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T19:39:11.329597+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:45:02.329536+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:45:52.209377+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T19:56:46.762601+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T20:04:01.855804+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-28T20:04:06.873812+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:11.884799+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:16.906164+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:21.929481+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:26.949626+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:31.958362+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:36.976745+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:41.986309+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:47.003643+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:52.016804+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:04:57.025090+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:02.037484+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:07.053569+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:12.070492+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:17.083938+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:22.098558+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:27.108378+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:32.124764+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:37.141788+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:42.146234+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:47.164005+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:05:52.178236+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-28T20:06:43.332775+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectTimeout"}
+{"timestamp": "2026-12-28T20:17:01.407585+00:00", "level": "INFO", "logger": "__main__", "message": "Bot stopped"}
+{"timestamp": "2026-12-29T17:16:34.331248+00:00", "level": "INFO", "logger": "__main__", "message": "Bot started"}
+{"timestamp": "2026-12-29T17:16:46.460753+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Cannot register commands: ConnectError"}
+{"timestamp": "2026-12-29T17:16:46.463302+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T17:47:18.695257+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T17:48:45.450491+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T17:56:02.151860+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T17:57:50.691206+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T17:59:36.355733+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T18:00:02.409146+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:07:54.256530+00:00", "level": "INFO", "logger": "bot.handlers.commands", "message": "Telegram connected", "user_id": "hzJpWwOY1oEnFgPrlFYgL"}
+{"timestamp": "2026-12-29T19:08:02.422698+00:00", "level": "INFO", "logger": "bot.handlers.commands", "message": "Command received", "user_id": "hzJpWwOY1oEnFgPrlFYgL", "command": "/settings"}
+{"timestamp": "2026-12-29T19:08:15.000019+00:00", "level": "INFO", "logger": "bot.handlers.commands", "message": "Command received", "user_id": "hzJpWwOY1oEnFgPrlFYgL", "command": "/time"}
+{"timestamp": "2026-12-29T19:09:47.764515+00:00", "level": "INFO", "logger": "entities.reminders.sender", "message": "Reminder sent", "user_id": "hzJpWwOY1oEnFgPrlFYgL"}
+{"timestamp": "2026-12-29T19:10:06.009288+00:00", "level": "INFO", "logger": "bot.handlers.callbacks", "message": "Reminder snoozed", "user_id": "hzJpWwOY1oEnFgPrlFYgL"}
+{"timestamp": "2026-12-29T19:20:42.320588+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadError"}
+{"timestamp": "2026-12-29T19:20:47.343681+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:20:52.360080+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:20:57.374146+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:02.389562+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:07.406562+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:23.512722+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:28.523080+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:33.542979+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:38.554801+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:43.561041+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:21:59.643953+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:04.650725+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:09.657358+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:25.752839+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:30.767296+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:35.782046+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:22:40.789000+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:49:46.272293+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T19:50:02.406837+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:50:07.422032+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:50:23.518787+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:50:28.534910+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:50:33.549843+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T19:53:50.509395+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T20:14:47.541738+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T20:14:47.640951+00:00", "level": "ERROR", "logger": "entities.reminders.scheduler", "message": "Snoozed reminder for hzJpWwOY1oEnFgPrlFYgL failed: ConnectError"}
+{"timestamp": "2026-12-29T20:14:52.549938+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T20:38:08.375127+00:00", "level": "INFO", "logger": "entities.reminders.sender", "message": "Reminder sent", "user_id": "hzJpWwOY1oEnFgPrlFYgL"}
+{"timestamp": "2026-12-29T21:13:24.252909+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ReadTimeout"}
+{"timestamp": "2026-12-29T21:26:11.801492+00:00", "level": "WARNING", "logger": "bot.polling", "message": "Polling error: ConnectError"}
+{"timestamp": "2026-12-29T21:45:45.840794+00:00", "level": "INFO", "logger": "__main__", "message": "Bot stopped"}

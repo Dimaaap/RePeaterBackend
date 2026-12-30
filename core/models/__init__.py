@@ -4,7 +4,9 @@ __all__ = (
     "BaseWithoutId",
     "db_helper",
     "UserSettings",
-    "UserNotificationSettings"
+    "UserNotificationSettings",
+    "VocabularyWord",
+    "VocabularyTopic",
 )
 
 from .base import Base
@@ -13,3 +15,5 @@ from .base import BaseWithoutId
 from .users import User
 from .user_settings import UserSettings
 from .user_notification_settings import UserNotificationSettings
+from .vocabluary import VocabularyWord
+from .vocabulary_topics import VocabularyTopic
