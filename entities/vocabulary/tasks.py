@@ -70,4 +70,9 @@ async def enrich_vocabulary_word(word_id: int, user_id: str, version: int) -> No
 
                 return
             except Exception:
-                logger.exception("Failed to enrich word %s. Attempt %s%s", word_id, attempt + 1, MAX_RETRIES)
+                logger.exception(
+                    "Failed to enrich word %s. Attempt %s%s",
+                    word_id,
+                    attempt + 1,
+                    MAX_RETRIES
+                )
